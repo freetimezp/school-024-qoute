@@ -1,18 +1,552 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <title>Project</title>
-</head>
+        <meta name="theme-color" content="#111827" />
+        <meta
+            name="description"
+            content="Learn how to create semantic HTML quote blocks using blockquote, cite, and decorative CSS styling."
+        />
 
-<body>
-    start
+        <title>024 — Quote Block | Frontend School</title>
 
-    <script src="./assets/js/main.js"></script>
-</body>
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+            rel="stylesheet"
+        />
 
+        <!-- Styles -->
+        <link rel="stylesheet" href="./assets/css/style.css" />
+
+        <!-- Scripts -->
+        <script src="./assets/js/main.js" defer></script>
+    </head>
+
+    <body>
+        <!-- Background decoration -->
+        <div class="ambient ambient-one" aria-hidden="true"></div>
+        <div class="ambient ambient-two" aria-hidden="true"></div>
+        <div class="noise-overlay" aria-hidden="true"></div>
+
+        <!-- Mobile header -->
+        <header class="mobile-header">
+            <a href="#overview" class="mobile-brand">
+                <span class="brand-symbol">S.</span>
+                <span>FRONTEND SCHOOL</span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="sidebar"
+            >
+                <span></span>
+                <span></span>
+            </button>
+        </header>
+
+        <!-- Sidebar overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-inner">
+                <a href="#overview" class="brand">
+                    <span class="brand-mark">S.</span>
+                    <span class="brand-copy">
+                        <strong>FRONTEND</strong>
+                        <span>SCHOOL / LEARNING LAB</span>
+                    </span>
+                </a>
+
+                <div class="sidebar-challenge">
+                    <span class="challenge-number">024</span>
+
+                    <div class="challenge-info">
+                        <span class="challenge-status">
+                            <span class="status-dot"></span>
+                            CURRENT LESSON
+                        </span>
+                        <strong>Quote Block</strong>
+                        <span>HTML / CSS FUNDAMENTALS</span>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav" aria-label="Main navigation">
+                    <span class="nav-heading">LEARNING PATH</span>
+
+                    <a href="#overview" class="nav-link active">
+                        <span class="nav-index">01</span>
+                        <span>Overview</span>
+                    </a>
+
+                    <a href="#example" class="nav-link">
+                        <span class="nav-index">02</span>
+                        <span>Live example</span>
+                    </a>
+
+                    <a href="#anatomy" class="nav-link">
+                        <span class="nav-index">03</span>
+                        <span>HTML anatomy</span>
+                    </a>
+
+                    <a href="#concepts" class="nav-link">
+                        <span class="nav-index">04</span>
+                        <span>Key concepts</span>
+                    </a>
+
+                    <a href="#practice" class="nav-link">
+                        <span class="nav-index">05</span>
+                        <span>Practice</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-progress">
+                    <div class="progress-heading">
+                        <span>YOUR PROGRESS</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div
+                            class="progress-fill"
+                            id="progressFill"
+                            style="width: 0%"
+                        ></div>
+                    </div>
+
+                    <span class="progress-caption" id="progressCaption">
+                        Start exploring this lesson
+                    </span>
+                </div>
+
+                <div class="sidebar-footer">
+                    <span class="footer-label">HTML SERIES</span>
+                    <div class="footer-info">
+                        <span>LESSON 024</span>
+                        <span>OF 1000</span>
+                    </div>
+
+                    <a
+                        href="https://freetimezp.github.io/roadmap-web-coding/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="roadmap-link"
+                    >
+                        <span>Explore roadmap</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="breadcrumb">
+                    <span>LEARNING PATH</span>
+                    <span class="breadcrumb-divider">/</span>
+                    <span>HTML ELEMENTS</span>
+                    <span class="breadcrumb-divider">/</span>
+                    <strong>QUOTE BLOCK</strong>
+                </div>
+
+                <div class="topbar-meta">
+                    <span class="online-indicator">
+                        <span class="status-dot"></span>
+                        INTERACTIVE LESSON
+                    </span>
+                    <span class="section-count">024 — 1000</span>
+                </div>
+            </div>
+
+            <!-- =========================================
+                OVERVIEW
+            ========================================== -->
+            <section class="section overview-section" id="overview">
+                <div class="hero-content">
+                    <div class="hero-kicker">
+                        <span class="kicker-line"></span>
+                        HTML ELEMENTS / 024
+                    </div>
+
+                    <h1>
+                        Words worth
+                        <span>remembering.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Give important words a place to breathe. Learn how to
+                        create beautiful quote blocks with semantic HTML and
+                        thoughtful decorative styling.
+                    </p>
+
+                    <div class="hero-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">TOPIC</span>
+                            <strong>Blockquote</strong>
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-label">LEVEL</span>
+                            <strong>Beginner</strong>
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-label">DURATION</span>
+                            <strong>10–15 min</strong>
+                        </div>
+                    </div>
+
+                    <a href="#example" class="primary-button">
+                        <span>Explore the example</span>
+                        <span class="button-arrow" aria-hidden="true">↘</span>
+                    </a>
+                </div>
+
+                <div class="hero-decoration" aria-hidden="true">
+                    <span class="decoration-mark">“</span>
+                    <span class="decoration-label">THE ART OF WORDS</span>
+                    <span class="decoration-number">024</span>
+                </div>
+            </section>
+
+            <!-- =========================================
+                LIVE EXAMPLE
+            ========================================== -->
+            <section class="section example-section" id="example">
+                <div class="section-top">
+                    <div>
+                        <span class="eyebrow">01 / VISUAL EXAMPLE</span>
+                        <h2>A quote with presence.</h2>
+                        <p class="section-description">
+                            A simple piece of text becomes a visual statement
+                            through structure, spacing, and typography.
+                        </p>
+                    </div>
+
+                    <span class="section-tag">LIVE PREVIEW</span>
+                </div>
+
+                <div class="quote-stage">
+                    <div class="quote-stage-top">
+                        <span>EDITORIAL / NOTE 001</span>
+                        <span class="stage-indicator">
+                            <span class="status-dot"></span>
+                            PREVIEW
+                        </span>
+                    </div>
+
+                    <div class="quote-card">
+                        <span class="quote-mark" aria-hidden="true">“</span>
+
+                        <blockquote class="featured-quote">
+                            <p>
+                                Great things are not done by impulse, but by a
+                                series of small things brought together.
+                            </p>
+
+                            <footer class="quote-footer">
+                                <span class="quote-divider"></span>
+                                <div class="quote-author">
+                                    <cite>Vincent van Gogh</cite>
+                                    <span>ARTIST & PAINTER</span>
+                                </div>
+                            </footer>
+                        </blockquote>
+
+                        <span class="quote-card-index">01 / 03</span>
+                    </div>
+
+                    <div class="quote-stage-bottom">
+                        <span>SEMANTIC HTML</span>
+                        <span>DECORATIVE CSS</span>
+                        <span>TYPOGRAPHY</span>
+                    </div>
+                </div>
+
+                <div class="example-note">
+                    <span class="note-icon">i</span>
+                    <p>
+                        The quotation is wrapped in a semantic
+                        <code>&lt;blockquote&gt;</code> element. The decorative
+                        quotation mark is added separately with CSS or an
+                        accessible decorative element.
+                    </p>
+                </div>
+            </section>
+
+            <!-- =========================================
+                HTML ANATOMY
+            ========================================== -->
+            <section class="section anatomy-section" id="anatomy">
+                <div class="section-top">
+                    <div>
+                        <span class="eyebrow">02 / HTML STRUCTURE</span>
+                        <h2>Inside the quote.</h2>
+                        <p class="section-description">
+                            Understand the role of each HTML element before
+                            adding visual styles.
+                        </p>
+                    </div>
+
+                    <span class="section-tag">MARKUP</span>
+                </div>
+
+                <div class="anatomy-grid">
+                    <div class="code-panel">
+                        <div class="code-header">
+                            <div class="code-window-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <span>quote-block.html</span>
+                            <span class="code-language">HTML</span>
+                        </div>
+
+                        <pre
+                            class="code-content"
+                        ><code><span class="code-comment">&lt;!-- A semantic quote block --&gt;</span>
+<span class="code-tag">&lt;blockquote</span>
+    <span class="code-attribute">class</span>=<span class="code-string">"quote"</span><span class="code-tag">&gt;</span>
+
+    <span class="code-tag">&lt;p&gt;</span>
+        Great things are not done by impulse,
+        but by a series of small things
+        brought together.
+    <span class="code-tag">&lt;/p&gt;</span>
+
+    <span class="code-tag">&lt;footer&gt;</span>
+        <span class="code-tag">&lt;cite&gt;</span>
+            Vincent van Gogh
+        <span class="code-tag">&lt;/cite&gt;</span>
+    <span class="code-tag">&lt;/footer&gt;</span>
+
+<span class="code-tag">&lt;/blockquote&gt;</span></code></pre>
+
+                        <div class="code-footer">
+                            <span>HTML5 / SEMANTIC MARKUP</span>
+                            <span>01</span>
+                        </div>
+                    </div>
+
+                    <div class="anatomy-details">
+                        <article class="anatomy-item">
+                            <span class="anatomy-index">01</span>
+                            <div>
+                                <h3>&lt;blockquote&gt;</h3>
+                                <p>
+                                    Represents a section of quoted content from
+                                    another source.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="anatomy-item">
+                            <span class="anatomy-index">02</span>
+                            <div>
+                                <h3>&lt;p&gt;</h3>
+                                <p>
+                                    Holds the actual quotation text as a
+                                    paragraph.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="anatomy-item">
+                            <span class="anatomy-index">03</span>
+                            <div>
+                                <h3>&lt;footer&gt;</h3>
+                                <p>
+                                    Contains information about the quote, such
+                                    as its author or source.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="anatomy-item">
+                            <span class="anatomy-index">04</span>
+                            <div>
+                                <h3>&lt;cite&gt;</h3>
+                                <p>
+                                    Identifies the title of a cited creative
+                                    work or source. For a person's name, plain
+                                    text is often more appropriate.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================
+                KEY CONCEPTS
+            ========================================== -->
+            <section class="section concepts-section" id="concepts">
+                <div class="section-top">
+                    <div>
+                        <span class="eyebrow">03 / LEARNING NOTES</span>
+                        <h2>Structure meets style.</h2>
+                        <p class="section-description">
+                            Four simple concepts that help turn plain quotation
+                            text into a designed component.
+                        </p>
+                    </div>
+
+                    <span class="section-tag">CORE CONCEPTS</span>
+                </div>
+
+                <div class="concept-grid">
+                    <article class="concept-card">
+                        <span class="concept-number">01</span>
+                        <div class="concept-icon">❝</div>
+                        <h3>Semantic meaning</h3>
+                        <p>
+                            Use blockquote when the content is a quotation from
+                            another source, not just to indent text.
+                        </p>
+                        <code>&lt;blockquote&gt;</code>
+                    </article>
+
+                    <article class="concept-card">
+                        <span class="concept-number">02</span>
+                        <div class="concept-icon">↗</div>
+                        <h3>Visual decoration</h3>
+                        <p>
+                            Add borders, background colors, quotation marks, and
+                            subtle accents with CSS.
+                        </p>
+                        <code>border-left</code>
+                    </article>
+
+                    <article class="concept-card">
+                        <span class="concept-number">03</span>
+                        <div class="concept-icon">Aa</div>
+                        <h3>Typography</h3>
+                        <p>
+                            Use font size, line height, weight, and font
+                            families to create a clear reading rhythm.
+                        </p>
+                        <code>line-height</code>
+                    </article>
+
+                    <article class="concept-card">
+                        <span class="concept-number">04</span>
+                        <div class="concept-icon">⌗</div>
+                        <h3>Spacing & layout</h3>
+                        <p>
+                            Give the quote enough room with padding, margins,
+                            and a controlled content width.
+                        </p>
+                        <code>padding</code>
+                    </article>
+                </div>
+            </section>
+
+            <!-- =========================================
+                PRACTICE
+            ========================================== -->
+            <section class="section practice-section" id="practice">
+                <div class="practice-panel">
+                    <div class="practice-content">
+                        <span class="eyebrow">04 / YOUR TURN</span>
+
+                        <h2>
+                            Make your words
+                            <span>stand out.</span>
+                        </h2>
+
+                        <p>
+                            Create your own quote block. Start with semantic
+                            HTML, then add a decorative style that matches your
+                            design.
+                        </p>
+
+                        <div class="practice-checklist">
+                            <div class="checklist-item">
+                                <span class="check-icon">01</span>
+                                <span>Use a blockquote element</span>
+                            </div>
+
+                            <div class="checklist-item">
+                                <span class="check-icon">02</span>
+                                <span>Add a quotation paragraph</span>
+                            </div>
+
+                            <div class="checklist-item">
+                                <span class="check-icon">03</span>
+                                <span>Include the source or author</span>
+                            </div>
+
+                            <div class="checklist-item">
+                                <span class="check-icon">04</span>
+                                <span>Style the quote with CSS</span>
+                            </div>
+                        </div>
+
+                        <button
+                            class="primary-button practice-button"
+                            id="completeLesson"
+                            type="button"
+                        >
+                            <span>Mark lesson as complete</span>
+                            <span class="button-arrow" aria-hidden="true">
+                                ↗
+                            </span>
+                        </button>
+
+                        <p
+                            class="practice-feedback"
+                            id="practiceFeedback"
+                            aria-live="polite"
+                        >
+                            Your progress is saved locally in this browser.
+                        </p>
+                    </div>
+
+                    <div class="practice-decoration" aria-hidden="true">
+                        <span class="practice-quote-mark">”</span>
+                        <span class="practice-decoration-label">
+                            CREATE / EXPERIMENT / LEARN
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="main-footer">
+                <a href="#overview" class="footer-brand">
+                    <span class="brand-mark">S.</span>
+                    <span>FRONTEND SCHOOL</span>
+                </a>
+
+                <div class="footer-divider"></div>
+
+                <span class="footer-copy">
+                    LESSON 024 / SIMPLE QUOTE BLOCK
+                </span>
+
+                <a
+                    href="https://freetimezp.github.io/roadmap-web-coding/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="footer-roadmap"
+                >
+                    VIEW ROADMAP ↗
+                </a>
+            </footer>
+        </main>
+    </body>
 </html>
